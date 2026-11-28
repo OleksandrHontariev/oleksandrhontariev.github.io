@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+html {
+    font-size: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text);
+}
+
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.375em 3.2em;
+    background: linear-gradient(
+    to bottom,
+    hsl(145 25% 96%) 0%,
+    var(--color-surface) 37%,
+    hsl(145 25% 89%) 57%,
+    var(--color-bg) 100%
+);
+    border-bottom: 1px solid #e2e2e2;
+}
+
+.header nav {
+    display: flex;
+}
+
+.header nav ul {
+    font-size: 1.125rem;
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.header nav ul li a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 400;
+}
+
+.header nav ul li a.active {
+    background: var(--color-primary);
+    color: var(--color-surface);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--border-radius);
+}
+
+.header .logo {
+    display: block;
+    width: 50px;
+}
+
+.header .logo img {
+    display: block;
+    width: 100%;
+}
+
+h1 {
+    border-bottom: 1px solid var(--color-surface);
+    padding-bottom: var(--space-2);
+}
+
+main {
+    max-width: var(--container-width);
+    width: 100%;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    padding: 0 var(--space-6);
+}
+
+.about {
+    margin-top: var(--space-8);
+}
+
+.about header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    margin: var(--space-12) 0;
+}
+
+.about .img-wrapper {
+    background: var(--color-surface);
+    border-radius: 999px;
+}
+
+.about-description {
+    background: var(--color-surface);
+    border-radius: var(--border-radius);
+    padding: var(--block-padding-top) var(--block-padding-bottom);
+}
+
+.about h1 {
+    font-size: inherit;
+    color: var(--color-primary);
+    margin-bottom: var(--space-2);
+}
+
+.about h2 {
+    line-height: 1.1;
+    font-size: var(--h1-font-size);
+    margin-bottom: var(--space-3);
+}
+
+p + p {
+    margin-top: var(--space-2);
+}
+
+.about img {
+    width: 100%;
+    display: block;
+    max-width: 180px;
+    border-radius: 999px;
+    gap: 0 10em;
+}
+
+/* skils section */
+
+.skils h2, .portfolio h2 {
+    font-size: var(--h1-font-size);
+    text-align: center;
+    margin: var(--space-12) 0;
+}
+
+.skils .subtitle {
+    display: block;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--color-primary);
+}
+
+.skils-container .row {
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--space-1);
+}
+
+.skils-container .row .status span {
+    font-size: initial;
+    background: var(--color-accent);
+    border-radius: var(--border-radius-sm);
+    color: var(--color-surface);
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+}
+
+.skils-container .row .icon img {
+    display: block;
+    width: 100%;
+    max-width: 70px;
+}
+
+.skils-container .row .icon {
+    flex: 0 0 70px;
+}
+
+.skils-container .row .title {
+    padding-left: 20px;
+    flex: 0 0 150px;
+}
+
+.skils-container .row .indicator {
+    flex: 1 1 0;
+    padding-right: 20px;
+}
+
+.skils-container .row .indicator-wrapper {
+    background: var(--color-bg);
+    border-radius: 999px;
+}
+
+.skils-container .row .indicator .indicator-fill {
+    background: var(--color-primary);
+    height: 30px;
+    border-radius: 999px;
+}
+
+.skils-container .row .precentage {
+    padding-right: 30px;
+    flex: 0 0 66px;
+}
+
+.skils-container .row .status {
+    flex: 0 0 100px;
+}
+
+/* portfolio section */
+.portfolio {
+    bacground: var(--color-surface);
+    border-radius: var(--border-radius);
+}
+
+.portfolio .row {
+    display: flex;
+    margin-top: var(--space-12);
+}
+
+.portfolio .row .col-1 {
+    width: 40%;
+    padding-right: 20px;
+}
+
+.row .col-1 .img-wrapper {
+    padding: var(--space-6) 0;
+    background: var(--color-surface);
+}
+
+.portfolio .row .col-1 img {
+    display: block;
+    width: 100%;
+}
+
+.portfolio .row .col-2 {
+    width: 60%;
+    padding-left: 20px;
+}
+
+.portfolio .row .col-2 h3 {
+    font-style: italic;
+}
+
+.portfolio .technology-table {
+    width: 100%;
+}
+
+footer {
+    margin-top: var(--space-12);
+    border-top: 1px solid hsl(0, 0%, 89%);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    padding: 1em 3.2em;
+}

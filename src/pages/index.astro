@@ -1,16 +1,271 @@
 ---
+import '../css/variables.css';
+import '../css/styles.css';
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
 ---
 
-<html lang="en">
+<html lang="uk">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<title>Головна</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<Header/>
+		<main>
+			<section class="about">
+				<h1>Про мене</h1>
+
+					<header>
+						<div class="img-wrapper">
+							<img src="/img/me.png">
+						</div>
+						<h2>Олександр Гонтарєв</h2>
+					</header>
+
+					<div class="about-description">
+						<p>Привіт! Я Олександр Гонтарєв.</p>
+
+						<p>Займаюся веброзробкою, вивчаю сучасні технології та вдосконалюю свої навички у створенні вебсайтів.</p>
+
+						<p>На цьому сайті я ділюся знаннями, розповідаю про власні проєкти та пропоную послуги у сфері веброзробки.</p>
+
+						<p>Мені подобається створювати зручні, зрозумілі та функціональні вебрішення.</p>
+					</div>
+			</section>
+
+			<section class="skils">
+				<h2>
+					Мої навички
+					<span class="subtitle">Технології з якими я працюю</span>
+				</h2>
+				<div class="skils-container">
+					<div class="row" data-precentage="75">
+						<div class="col icon">
+							<img src="/img/skill-icons/html.svg">
+						</div>
+						<div class="col title">
+							HTML
+						</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage">
+						</div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+					<div class="row" data-precentage="85">
+						<div class="col icon"><img src="/img/skill-icons/css.svg"></div>
+						<div class="col title">CSS</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage"></div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+					<div class="row" data-precentage="58">
+						<div class="col icon"><img src="/img/skill-icons/javascript.svg"></div>
+						<div class="col title">JavaScript</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage"></div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+					<div class="row" data-precentage="40">
+						<div class="col icon"><img src="/img/skill-icons/astro.svg"></div>
+						<div class="col title">Astro</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage"></div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+					<div class="row" data-precentage="80">
+						<div class="col icon"><img src="/img/skill-icons/csharp-dotnet.svg"></div>
+						<div class="col title">C# / .NET</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage"></div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+					<div class="row" data-precentage="50">
+						<div class="col icon"><img src="/img/skill-icons/entity-framework.svg"></div>
+						<div class="col title">Entity Framework</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage"></div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+					<div class="row" data-precentage="60">
+						<div class="col icon"><img src="/img/skill-icons/sql-server.svg"></div>
+						<div class="col title">SQL (MSSQL)</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage"></div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+					<div class="row" data-precentage="53">
+						<div class="col icon"><img src="/img/skill-icons/git-github.svg"></div>
+						<div class="col title">Git / GitHub</div>
+						<div class="col indicator">
+							<div class="indicator-wrapper">
+								<div class="indicator-fill"></div>
+							</div>
+						</div>
+						<div class="col precentage"></div>
+						<div class="col status">
+							<span></span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="portfolio">
+				<h2>Портфоліо</h2>
+				<div class="row">
+					<div class="col-1">
+						<img class="work-item" src="/img/portfolio/al-cert.png" alt="Al-cert site">
+					</div>
+					<div class="col-2">
+						<h3>Сайт al-certificate.com</h3>
+						<h4>Серверна частина:</h4>
+						<table class="technology-table">
+							<tr>
+								<td>Сервер:</td>
+								<td>IIS</td>
+							</tr>
+							<tr>
+								<td>Мова:</td>
+								<td>C# 5.0</td>
+							</tr>
+							<div>
+								<td>Фреймворк:</td>
+								<td>.NET Framework 4.8</td>
+							</div>
+						</table>
+						<h4>Кліентська частина</h4>
+						<table class="technology-table">
+							<tr>
+								<td>Дизайн:</td>
+								<td>оригінальний</td>
+							</tr>
+							<tr>
+								<td>Верстка:</td>
+								<td>оригінальна + boostrap-grid (Bootstrap 3)</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-1">
+						<div class="img-wrapper">
+							<img src="/img/portfolio/ucc.png" alt="UCC site">
+						</div>
+					</div>
+					<div class="col-2">
+						<h3>Сайт ucc.co.ua</h3>
+						<h4>Серверна частина:</h4>
+						<table>
+							<tr>
+								<td>Сервер:</td>
+								<td>Nginx</td>
+							</tr>
+							<tr>
+								<td>Мова:</td>
+								<td>використовуються статичні сторінки (HTML)</td>
+							</tr>
+						</table>
+						<h4>Клієнтська частина:</h4>
+						<table>
+							<tr>
+								<td>Дизайн:</td>
+								<td>шаблон з shopify.com</td>
+							</tr>
+							<tr>
+								<td>Верстка:</td>
+								<td>оригінальна + Bootstrap 4</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-1">
+						<div class="img-wrapper">
+							<img src="/img/portfolio/ibses.png" alt="Ibses.in.ua site">
+						</div>
+					</div>
+					<div class="col-2">
+						<h3>Сайт ibses.in.ua</h3>
+						<h4>Серверна частина:</h4>
+						<table>
+							<tr>
+								<td>Сервер:</td>
+								<td>Nginx</td>
+							</tr>
+							<tr>
+								<td>Мова:</td>
+								<td>PHP</td>
+							</tr>
+							<tr>
+								<td>CMS:</td>
+								<td>WordPress</td>
+							</tr>
+						</table>
+						<h4>Клієнтська частина:</h4>
+						<table>
+							<tr>
+								<td>Дизайн:</td>
+								<td>шаблон з shopify.com</td>
+							</tr>
+							<tr>
+								<td>Верста:</td>
+								<td>Оригінальна + jQuery data tables</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+			</section>
+		</main>
+		<Footer/>
+		<script is:inline src="/js/skils.js"></script>
 	</body>
 </html>
