@@ -1,5 +1,4 @@
 ---
-import '../css/variables.css';
 import '../css/styles.css';
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
@@ -13,275 +12,375 @@ import Footer from '../components/Footer.astro'
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-		<title>Головна</title>
+		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+		<title>Олександр Гонтарєв - головна</title>
 	</head>
 	<body>
 		<Header/>
 		<main>
-			<section class="about">
-				<h1>Про мене</h1>
-
-					<header>
-						<div class="img-wrapper">
-							<img src="/img/me.png">
-						</div>
-						<h2>Олександр Гонтарєв</h2>
-					</header>
-
-					<div class="about-description">
-						<p>Привіт! Я Олександр Гонтарєв.</p>
-
-						<p>Займаюся веброзробкою, вивчаю сучасні технології та вдосконалюю свої навички у створенні вебсайтів.</p>
-
-						<p>На цьому сайті я ділюся знаннями, розповідаю про власні проєкти та пропоную послуги у сфері веброзробки.</p>
-
-						<p>Мені подобається створювати зручні, зрозумілі та функціональні вебрішення.</p>
-					</div>
-			</section>
-
-			<section class="skils">
-				<h2>
-					Мої навички
-					<span class="subtitle">Технології з якими я працюю</span>
-				</h2>
-				<div class="skils-container">
-					<div class="row" data-precentage="75">
-						<div class="col icon">
-							<img src="/img/skill-icons/html.svg">
-						</div>
-						<div class="col title">
-							HTML
-						</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage">
-						</div>
-						<div class="col status">
-							<span></span>
-						</div>
-					</div>
-					<div class="row" data-precentage="85">
-						<div class="col icon"><img src="/img/skill-icons/css.svg"></div>
-						<div class="col title">CSS</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage"></div>
-						<div class="col status">
-							<span></span>
-						</div>
-					</div>
-					<div class="row" data-precentage="58">
-						<div class="col icon"><img src="/img/skill-icons/javascript.svg"></div>
-						<div class="col title">JavaScript</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage"></div>
-						<div class="col status">
-							<span></span>
-						</div>
-					</div>
-					<div class="row" data-precentage="40">
-						<div class="col icon"><img src="/img/skill-icons/astro.svg"></div>
-						<div class="col title">Astro</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage"></div>
-						<div class="col status">
-							<span></span>
-						</div>
-					</div>
-					<div class="row" data-precentage="80">
-						<div class="col icon"><img src="/img/skill-icons/csharp-dotnet.svg"></div>
-						<div class="col title">C# / .NET</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage"></div>
-						<div class="col status">
-							<span></span>
-						</div>
-					</div>
-					<div class="row" data-precentage="50">
-						<div class="col icon"><img src="/img/skill-icons/entity-framework.svg"></div>
-						<div class="col title">Entity Framework</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage"></div>
-						<div class="col status">
-							<span></span>
-						</div>
-					</div>
-					<div class="row" data-precentage="60">
-						<div class="col icon"><img src="/img/skill-icons/sql-server.svg"></div>
-						<div class="col title">SQL (MSSQL)</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage"></div>
-						<div class="col status">
-							<span></span>
-						</div>
-					</div>
-					<div class="row" data-precentage="53">
-						<div class="col icon"><img src="/img/skill-icons/git-github.svg"></div>
-						<div class="col title">Git / GitHub</div>
-						<div class="col indicator">
-							<div class="indicator-wrapper">
-								<div class="indicator-fill"></div>
-							</div>
-						</div>
-						<div class="col precentage"></div>
-						<div class="col status">
-							<span></span>
-						</div>
+			<section class="about-me">
+				<img src="/img/me.jpg" alt="Фото Олександра Гонтарєва">
+				<div class="about-me_description">
+					<span class="about-me_skills">
+						Веб-розробник · C# / .NET · PHP / WordPress · Astro
+					</span>
+					<h1>Олександр Гонтарєв</h1>
+					<p>
+						Створюю зручні, зрозумілі та функціональні вебсайти.
+						Тут я ділюся знаннями, розповідаю про власні проєкти та пропоную послуги у сфері веброзробки.
+					</p>
+					<div class="about-me_links">
+						<a href="#my-projects" class="portfolio-lnk">Мої проекти</a>
+						<a href="#contacts" class="contacts-lnk">Зв'язатися</a>
+						<a class="github-lnk" href="https://github.com/oleksandrhontariev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+						  <svg
+						  	width="22"
+						  	height="22"
+						  	viewBox="0 0 24 24"
+						  	fill="none"
+						  	stroke="currentColor"
+						  	stroke-width="2"
+						  	stroke-linecap="round"
+						  	stroke-linejoin="round"
+						  	aria-hidden="true">
+						  		<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
+						  	</svg>
+						</a>
 					</div>
 				</div>
 			</section>
+			<section class="my-technology">
+				<header class="my-technology_header">
+					<span>Навички</span>
+					<h2>Технології, з якими я працюю</h2>
+				</header>
+				<div class="my-technology_content">
 
-			<section class="portfolio">
-				<h2>Портфоліо</h2>
-				<div class="row">
-					<div class="col-1">
-						<img class="work-item" src="/img/portfolio/al-cert.png" alt="Al-cert site">
-					</div>
-					<div class="col-2">
-						<h3>Сайт al-certificate.com</h3>
-						<h4>Серверна частина:</h4>
-						<table class="technology-table">
-							<tr>
-								<td>Сервер:</td>
-								<td>IIS</td>
-							</tr>
-							<tr>
-								<td>Мова:</td>
-								<td>C# 5.0</td>
-							</tr>
-							<div>
-								<td>Фреймворк:</td>
-								<td>.NET Framework 4.8</td>
+					<div class="my-technology_card">
+						<h3>Frontend</h3>
+
+						<div class="skill-row">
+							<span class="skill-icon html">
+								<span>HTML</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									HTML
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part green"></span>
+									<span class="level_part green"></span>
+									<span class="level_status">Просунутий</span>
+								</span>
 							</div>
-						</table>
-						<h4>Кліентська частина</h4>
-						<table class="technology-table">
-							<tr>
-								<td>Дизайн:</td>
-								<td>оригінальний</td>
-							</tr>
-							<tr>
-								<td>Верстка:</td>
-								<td>оригінальна + boostrap-grid (Bootstrap 3)</td>
-							</tr>
-						</table>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-1">
-						<div class="img-wrapper">
-							<img src="/img/portfolio/ucc.png" alt="UCC site">
 						</div>
-					</div>
-					<div class="col-2">
-						<h3>Сайт ucc.co.ua</h3>
-						<h4>Серверна частина:</h4>
-						<table>
-							<tr>
-								<td>Сервер:</td>
-								<td>Nginx</td>
-							</tr>
-							<tr>
-								<td>Мова:</td>
-								<td>використовуються статичні сторінки (HTML)</td>
-							</tr>
-						</table>
-						<h4>Клієнтська частина:</h4>
-						<table>
-							<tr>
-								<td>Дизайн:</td>
-								<td>шаблон з shopify.com</td>
-							</tr>
-							<tr>
-								<td>Верстка:</td>
-								<td>оригінальна + Bootstrap 4</td>
-							</tr>
-						</table>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-1">
-						<div class="img-wrapper">
-							<img src="/img/portfolio/ibses.png" alt="Ibses.in.ua site">
+
+						<div class="skill-row">
+							<span class="skill-icon css">
+								<span>CSS</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									CSS
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part green"></span>
+									<span class="level_part green"></span>
+									<span class="level_status">Просунутий</span>
+								</span>
+							</div>
 						</div>
-					</div>
-					<div class="col-2">
-						<h3>Сайт ibses.in.ua</h3>
-						<h4>Серверна частина:</h4>
-						<table>
-							<tr>
-								<td>Сервер:</td>
-								<td>Nginx</td>
-							</tr>
-							<tr>
-								<td>Мова:</td>
-								<td>PHP</td>
-							</tr>
-							<tr>
-								<td>CMS:</td>
-								<td>WordPress</td>
-							</tr>
-						</table>
-						<h4>Клієнтська частина:</h4>
-						<table>
-							<tr>
-								<td>Дизайн:</td>
-								<td>шаблон з shopify.com</td>
-							</tr>
-							<tr>
-								<td>Верста:</td>
-								<td>Оригінальна + jQuery data tables</td>
-							</tr>
-						</table>
-					</div>
+
+						<div class="skill-row">
+							<span class="skill-icon js">
+								<span>JS</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									JS
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part green"></span>
+									<span class="level_part gray"></span>
+									<span class="level_status">Середній</span>
+								</span>
+							</div>
+						</div>
+
+						<div class="skill-row">
+							<span class="skill-icon astro">
+								<span>Astro</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									Astro
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part gray"></span>
+									<span class="level_part gray"></span>
+									<span class="level_status">Середній</span>
+								</span>
+							</div>
+						</div>
+					</div><!-- / .my-technology_card -->
+
+					<div class="my-technology_card">
+						<h3>Backend</h3>
+
+						<div class="skill-row">
+							<span class="skill-icon csharp">
+								<span>C#</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									С# / .NET
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part green"></span>
+									<span class="level_part green"></span>
+									<span class="level_status">Просунутий</span>
+								</span>
+							</div>
+						</div>
+
+						<div class="skill-row">
+							<span class="skill-icon ef">
+								<span>EF</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									Entity Framework
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part gray"></span>
+									<span class="level_part gray"></span>
+									<span class="level_status">Середній</span>
+								</span>
+							</div>
+						</div>
+
+						<div class="skill-row">
+							<span class="skill-icon php">
+								<span>PHP</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									PHP
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part gray"></span>
+									<span class="level_part gray"></span>
+									<span class="level_status">Впевнений</span>
+								</span>
+							</div>
+						</div>
+
+						<div class="skill-row">
+							<span class="skill-icon wp">
+								<span>WP</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									Wordpress
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part gray"></span>
+									<span class="level_part gray"></span>
+									<span class="level_status">Середній</span>
+								</span>
+							</div>
+						</div>
+					</div><!-- / .my-technology_card -->
+
+					<div class="my-technology_card">
+						<h3>Бази даних</h3>
+
+						<div class="skill-row">
+							<span class="skill-icon sql">
+								<span>SQL</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									SQL (MSSQL / MySQL)
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part gray"></span>
+									<span class="level_part gray"></span>
+									<span class="level_status">Середній</span>
+								</span>
+							</div>
+						</div>
+					</div><!-- / .my-technology_card -->
+
+					<div class="my-technology_card">
+						<h3>Інструменти</h3>
+
+						<div class="skill-row">
+							<span class="skill-icon git">
+								<span>Git</span>
+							</span>
+							<div class="skill-level">
+								<span class="title">
+									Git / GitHub
+								</span>
+								<span class="skill-level_wrapper">
+									<span class="level_part green"></span>
+									<span class="level_part gray"></span>
+									<span class="level_part gray"></span>
+									<span class="level_status">Середній</span>
+								</span>
+							</div>
+						</div>
+
+					</div><!-- / .my-technology_card -->
+
 				</div>
 			</section>
+			<section class="my-projects" id="my-projects">
+				<header class="my-projects_header">
+					<span>Портфоліо</span>
+					<h2>Проєкти, які я зробив</h2>
+				</header>
+				<div class="my-projects_content">
+
+					<article class="project-card">
+					  <div class="article-wrapper">
+					    <div class="project-view-container">
+					      <div class="project-view-header">
+					        <span class="dot dot--red"></span>
+					        <span class="dot dot--yellow"></span>
+					        <span class="dot dot--green"></span>
+					      </div>
+					      <div class="project-view-content">
+					      	<img src="/img/portfolio/al-cert.png" alt="Скриншот сайту al-certificate.com" loading="lazy">
+					      </div>
+					    </div>
+					  </div>
+					  <div class="project-description-container">
+					    <h3 class="project-title"><span class="sc-interp">al-certificate.com</span></h3>
+					    <p class="project-text">Розробив сайт на C# / .NET Framework 4.8 з адмін-панеллю для керування контентом: послугами, шапкою та іншими розділами.</p>
+					    <div class="skills-list">
+					      <span class="skill-item"><span class="sc-interp">C# 5.0</span></span>
+					      <span class="skill-item"><span class="sc-interp">.NET Framework 4.8</span></span>
+					      <span class="skill-item"><span class="sc-interp">IIS</span></span>
+					      <span class="skill-item"><span class="sc-interp">Bootstrap 3</span></span>
+					    </div>
+					    <div class="skill-description">
+					      <span class="part-name">Дизайн</span><span class="part-description"><span class="sc-interp">Оригінальний</span></span>
+					    </div>
+					    <a class="lnk-to-project" target="_blank" rel="noopener noreferrer" href="https://al-certificate.com">Переглянути сайт
+					      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+					    </a>
+					  </div>
+					</article>
+
+					<article class="project-card">
+					  <div class="article-wrapper">
+					    <div class="project-view-container">
+					      <div class="project-view-header">
+					        <span class="dot dot--red"></span>
+					        <span class="dot dot--yellow"></span>
+					        <span class="dot dot--green"></span>
+					      </div>
+					      <div class="project-view-content">
+					      	<img src="/img/portfolio/ucc.png" alt="Скриншот сайту ucc.co.ua" loading="lazy">
+					      </div>
+					    </div>
+					  </div>
+					  <div class="project-description-container">
+					    <h3 class="project-title"><span class="sc-interp">ucc.co.ua</span></h3>
+					    <p class="project-text">Зверстав статичний сайт-презентацію компанії, з розділом для завантаження документів.</p>
+					    <div class="skills-list">
+					      <span class="skill-item"><span class="sc-interp">HTML</span></span>
+					      <span class="skill-item"><span class="sc-interp">Nginx</span></span>
+					      <span class="skill-item"><span class="sc-interp">Bootstrap 4</span></span>
+					    </div>
+					    <div class="skill-description">
+					      <span class="part-name">Дизайн</span>
+					      <span class="part-description">
+					      	<span class="sc-interp">Шаблон</span>
+					      </span>
+					      <span class="part-name">Верстка</span>
+					      <span class="part-description">
+					      	<span class="sc-interp">Власна + Bootstrap 4</span>
+					      </span>
+					    </div>
+					    <a class="lnk-to-project" href="http://ucc.co.ua" target="_blank" rel="noopener noreferrer">Переглянути сайт
+					      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+					    </a>
+					  </div>
+					</article>
+
+					<article class="project-card">
+					  <div class="article-wrapper">
+					    <div class="project-view-container">
+					      <div class="project-view-header">
+					        <span class="dot dot--red"></span>
+					        <span class="dot dot--yellow"></span>
+					        <span class="dot dot--green"></span>
+					      </div>
+					      <div class="project-view-content">
+					      	<img src="/img/portfolio/ibses.png" alt="Скриншот сайту ibses.in.ua" loading="lazy">
+					      </div>
+					    </div>
+					  </div>
+					  <div class="project-description-container">
+					    <h3 class="project-title"><span class="sc-interp">ibses.in.ua</span></h3>
+					    <p class="project-text">Створив сайт на WordPress, де через адмін-панель можна керувати контентом і таблицею реєстру.</p>
+					    <div class="skills-list">
+					      <span class="skill-item"><span class="sc-interp">PHP</span></span>
+					      <span class="skill-item"><span class="sc-interp">WordPress</span></span>
+					      <span class="skill-item"><span class="sc-interp">Nginx</span></span>
+					      <span class="skill-item"><span class="sc-interp">jQuery DataTables</span></span>
+					    </div>
+					    <div class="skill-description">
+					      <span class="part-name">Дизайн</span>
+					      <span class="part-description">
+					      	<span class="sc-interp">Шаблон</span>
+					      </span>
+					      <span class="part-name">Верстка</span>
+					      <span class="part-description">
+					      	<span class="sc-interp">Власна + jQuery DataTables</span>
+					      </span>
+					    </div>
+					    <a class="lnk-to-project" href="http://ibses.in.ua" target="_blank" rel="noopener noreferrer">Переглянути сайт
+					      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+					    </a>
+					  </div>
+					</article>
+				</div>
+			</section>
+
 			<section class="contacts" id="contacts">
-				<h2>Контакти</h2>
-				<address>
-					<ul>
-						<li>
-							<img src="/img/phone-transparent.svg?t=1">
-							<a href="tel:+380508645487">
-								(050) 86 454 87
-							</a>
-						</li>
-						<li>
-							<img src="/img/email-transparent.svg?t=2">
-							<a href="mailto:oleksandr.hontariev@gmail.com">
-								oleksandr.hontariev@gmail.com
-							</a>
-						</li>
-					</ul>
-				</address>
+			  <div class="contacts-wrapper">
+			    <header class="contacts-header">
+			      <h2 class="title">Маєте проєкт? Давайте поговоримо</h2>
+			      <p class="description">Напишіть або зателефонуйте — відповім якнайшвидше.</p>
+			    </header>
+			    <div class="contacts-container">
+			      <a class="contact-link" href="mailto:oleksandr.hontariev@gmail.com">
+			        <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+			        oleksandr.hontariev@gmail.com
+			      </a>
+			      <a class="contact-link" href="tel:+380508645487">
+			        <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+			        (050) 86 454 87
+			      </a>
+					<a class="contact-link" href="https://t.me/alex_hontrv" target="_blank" rel="noopener noreferrer">
+					  <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7 8-17z"></path><path d="M10 14 21 4"></path></svg>
+					  @alex_hontrv
+					</a>
+			    </div>
+			  </div>
 			</section>
 		</main>
 		<Footer/>
