@@ -1,104 +1,8 @@
-/* ==========================================================
-   1. Змінні (усі кольори сайту в одному місці)
-   ========================================================== */
-:root {
-  /* Основні */
-  --color-white: hsl(0 0% 100%);
-  --color-page-bg: hsl(140 23% 97%);
-  --color-card-bg: hsl(0 0% 98%);
-  --color-primary: hsl(156 59% 30%);
-  --color-primary-dark: hsl(157 64% 22%);
-  --color-accent: hsl(35 85% 55%);
-  --color-soft-green: hsl(147 28% 92%);
-
-  /* Текст */
-  --color-text-dark: hsl(156 36% 11%);
-  --color-text: hsl(153 18% 24%);
-  --color-text-muted: hsl(150 10% 39%);
-  --color-placeholder: hsl(150 9% 46%);
-
-  /* Рамки й тіні */
-  --color-border: hsl(145 21% 89%);
-  --color-border-strong: hsl(145 21% 83%);
-  --color-divider: hsl(144 17% 94%);
-  --color-shadow: hsl(156 36% 11% / 0.08);
-
-  /* Картка проєкту */
-  --color-dot-red: hsl(8 53% 74%);
-  --color-dot-yellow: hsl(43 66% 74%);
-  --color-dot-green: hsl(147 33% 71%);
-  --color-skill-bg: hsl(144 20% 95%);
-
-  /* Рівень навичок */
-  --color-level-on: hsl(156 60% 27%);
-  --color-level-off: hsl(144 5% 64%);
-
-  /* Контакти */
-  --color-text-light: hsl(148 17% 81%);
-  --color-link-bg: hsl(154 35% 17%);
-  --color-icon: hsl(148 44% 69%);
-
-  /* Шрифти */
-  --font-text: Inter, system-ui, sans-serif;
-  --font-heading: Manrope, system-ui, sans-serif;
-}
+/* Стилі головної сторінки. Спільні стилі — у common.css */
 
 /* ==========================================================
-   2. Скидання і глобальні стилі
+   1. Спільні заголовки секцій «Навички» і «Портфоліо»
    ========================================================== */
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: var(--font-text);
-  color: var(--color-text-dark);
-  background: var(--color-page-bg);
-}
-
-h1,
-h2,
-h3,
-.logo_text {
-  font-family: var(--font-heading);
-}
-
-h1,
-h2 {
-  font-weight: 800;
-}
-
-h3 {
-  font-weight: 700;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-/* Спільний контейнер по ширині */
-main,
-.header,
-.footer-wrapper {
-  max-width: 70rem;
-  margin: 0 auto;
-}
-
-main {
-  padding: 0 1.5em;
-}
-
-/* Спільні заголовки секцій «Навички» і «Портфоліо» */
 .my-technology_header,
 .my-projects_header {
   display: flex;
@@ -121,64 +25,9 @@ main {
   font-size: 2.25rem;
 }
 
-/* ==========================================================
-   3. Шапка
-   ========================================================== */
-.page-header {
-  background: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  padding: 0.875em 1.5em;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.75em;
-}
-
-.logo_img {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 10px;
-  background: var(--color-primary);
-}
-
-.logo_text {
-  font-size: 1.0625rem;
-  font-weight: 700;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25em;
-}
-
-.site-nav a {
-  padding: 0.625em 1em;
-  font-size: 0.9375rem;
-}
-
-.site-nav a.active {
-  border-radius: 999px;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  background: var(--color-soft-green);
-}
 
 /* ==========================================================
-   4. Про мене
+   2. Про мене
    ========================================================== */
 .about-me {
   display: flex;
@@ -264,7 +113,7 @@ main {
 }
 
 /* ==========================================================
-   5. Навички
+   3. Навички
    ========================================================== */
 .my-technology {
   padding: 2.5em 0;
@@ -311,13 +160,13 @@ main {
 
 /* Кольори іконок технологій */
 .skill-icon.html {
-  color: hsl(15 82% 38%);
-  background: hsl(17 83% 93%);
+  color: var(--color-html);
+  background: var(--color-html-bg);
 }
 
 .skill-icon.css {
-  color: hsl(218 71% 39%);
-  background: hsl(216 78% 93%);
+  color: var(--color-css);
+  background: var(--color-css-bg);
 }
 
 .skill-icon.js {
@@ -348,8 +197,8 @@ main {
 }
 
 .skill-icon.git {
-  color: hsl(153 15% 14%);
-  background: hsl(150 8% 90%);
+  color: var(--color-git);
+  background: var(--color-git-bg);
 }
 
 .skill-level {
@@ -390,7 +239,7 @@ main {
 }
 
 /* ==========================================================
-   6. Проєкти
+   4. Проєкти
    ========================================================== */
 .my-projects {
   padding: 3.5em 0;
@@ -518,7 +367,7 @@ main {
 }
 
 /* ==========================================================
-   7. Контакти
+   5. Контакти
    ========================================================== */
 .contacts {
   padding: 2.5em 0 5em;
@@ -584,44 +433,12 @@ main {
 }
 
 /* ==========================================================
-   8. Футер
+   6. Ховери (наведення мишкою)
    ========================================================== */
-.site-footer {
-  border-top: 1px solid var(--color-border);
-  background: var(--color-white);
-}
-
-.footer-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.143em;
-  padding: 1.714em;
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.429em;
-}
-
-.footer-link {
-  color: var(--color-primary);
-}
-
-/* ==========================================================
-   9. Ховери (наведення мишкою)
-   ========================================================== */
-.site-nav a:not(.active):hover,
 .lnk-to-project:hover,
-.contact-link:hover,
-.footer-link:hover {
+.contact-link:hover {
   color: var(--color-accent);
 }
-
 .about-me_links a:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
