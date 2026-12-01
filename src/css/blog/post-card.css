@@ -1,0 +1,89 @@
+.cat-html { --cat-bg: hsl(17, 83%, 93%);  --cat-fg: hsl(15, 82%, 38%); }  /* rgb(252, 231, 223) / rgb(178, 58, 18) */
+.cat-css  { --cat-bg: hsl(216, 78%, 93%); --cat-fg: hsl(218, 71%, 39%); } /* rgb(223, 234, 251) / rgb(29, 79, 168) */
+.cat-git  { --cat-bg: hsl(150, 8%, 90%);  --cat-fg: hsl(153, 15%, 14%); } /* rgb(228, 232, 230) / rgb(31, 42, 37) */
+
+/* ---------- Картка статті ---------- */
+
+.post-card {
+  background: hsl(0, 0%, 100%);
+  border: 1px solid hsl(145, 21%, 89%);  /* rgb(220, 232, 225) */
+  border-radius: 1.125em;                /* 18px */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Кольорова "обкладинка" зверху */
+
+.post-card__cover {
+  height: 7.5em;                         /* 120px */
+  background: var(--cat-bg);
+  display: flex;
+  align-items: flex-end;
+  padding: 1em;                          /* 16px */
+  box-sizing: border-box;
+}
+
+.post-card__symbol {
+  font-family: Manrope, sans-serif;
+  font-size: 2.5em;                      /* 40px */
+  font-weight: 800;
+  color: var(--cat-fg);
+  opacity: 0.85;
+  line-height: 1;
+}
+
+/* Текстова частина */
+
+.post-card__body {
+  padding: 1.25em;                       /* 20px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.625em;                          /* 10px */
+  flex: 1 1 0%;
+}
+
+/* Рядок з тегом і датою (шрифт 13px) */
+
+.post-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7692em;                         /* 10px */
+  font-size: 0.8125em;                   /* 13px */
+  color: hsl(150, 10%, 39%);             /* rgb(90, 110, 100) */
+}
+
+.post-card__tag {
+  padding: 0.3077em 0.7692em;            /* 4px 10px */
+  border-radius: 0.6154em;               /* 8px */
+  background: var(--cat-bg);
+  color: var(--cat-fg);
+  font-weight: 700;
+}
+
+.post-card__title {
+  margin: 0;
+  font-size: 1.1875em;                   /* 19px */
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.post-card__excerpt {
+  margin: 0;
+  font-size: 0.9375em;                   /* 15px */
+  line-height: 1.55;
+  color: hsl(150, 10%, 39%);             /* rgb(90, 110, 100) */
+}
+
+/* Посилання "Читати статтю" (шрифт 15px) */
+
+.post-card__link {
+  margin-top: auto;
+  padding-top: 0.4em;                    /* 6px */
+  font-weight: 600;
+  font-size: 0.9375em;                   /* 15px */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;                            /* 6px */
+}

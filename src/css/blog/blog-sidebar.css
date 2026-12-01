@@ -1,0 +1,151 @@
+.cat-all  { --cat-bg: hsl(156, 59%, 30%); --cat-fg: hsl(0, 0%, 100%); }   /* rgb(31, 122, 86) / білий */
+.cat-html { --cat-bg: hsl(17, 83%, 93%);  --cat-fg: hsl(15, 82%, 38%); }  /* rgb(252, 231, 223) / rgb(178, 58, 18) */
+.cat-css  { --cat-bg: hsl(216, 78%, 93%); --cat-fg: hsl(218, 71%, 39%); } /* rgb(223, 234, 251) / rgb(29, 79, 168) */
+.cat-git  { --cat-bg: hsl(150, 8%, 90%);  --cat-fg: hsl(153, 15%, 14%); } /* rgb(228, 232, 230) / rgb(31, 42, 37) */
+
+/* ---------- Бокова колонка ---------- */
+
+.blog-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.blog-sidebar {
+  flex: 1 1 16.25em;                     /* 260px */
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;                           /* 20px */
+}
+
+/* Блок категорій */
+
+.categories {
+  background: hsl(0, 0%, 100%);
+  border: 1px solid hsl(145, 21%, 89%);  /* rgb(220, 232, 225) */
+  border-radius: 1.125em;                /* 18px */
+  padding: 1.25em;                       /* 20px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;                          /* 6px */
+}
+
+.categories__title {
+  margin: 0 0 0.5em;                     /* 0 0 8px */
+  font-size: 1em;                        /* 16px */
+  font-weight: 700;
+  color: hsl(157, 64%, 22%);             /* rgb(20, 90, 63) */
+}
+
+/* Посилання-категорія (шрифт 15px) */
+
+.category {
+  box-sizing: border-box;                /* у кнопки це було за замовчуванням, у посилання — ні */
+  display: flex;
+  align-items: center;
+  gap: 0.8em;                            /* 12px */
+  width: 100%;
+  min-height: 3.2em;                     /* 48px */
+  padding: 0.5333em 0.8em;               /* 8px 12px */
+  border-radius: 0.8em;                  /* 12px */
+  border: 1px solid transparent;
+  background: hsl(0, 0%, 100%);
+  text-decoration: none;
+  color: hsl(156, 36%, 11%);             /* rgb(18, 38, 30) */
+  font-size: 0.9375em;                   /* 15px */
+  font-weight: 600;
+}
+
+.category--active {
+  border-color: hsl(147, 33%, 71%);      /* rgb(156, 205, 178) */
+  background: hsl(147, 28%, 92%);        /* rgb(230, 241, 235) */
+}
+
+/* Квадратик-іконка (шрифт 11px) */
+
+.category__icon {
+  width: 2.9091em;                       /* 32px */
+  height: 2.9091em;                      /* 32px */
+  flex: 0 0 auto;
+  border-radius: 0.7273em;               /* 8px */
+  background: var(--cat-bg);
+  color: var(--cat-fg);
+  font-size: 0.7333em;                   /* 11px */
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category__name {
+  flex: 1 1 0%;
+}
+
+/* Лічильник статей (шрифт 13px) */
+
+.category__count {
+  min-width: 2em;                        /* 26px */
+  padding: 0.1538em 0.6154em;            /* 2px 8px */
+  border-radius: 999px;
+  background: hsl(144, 20%, 95%);        /* rgb(240, 245, 242) */
+  color: hsl(153, 18%, 24%);             /* rgb(51, 73, 63) */
+  font-size: 0.8667em;                   /* 13px */
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Картка автора ---------- */
+
+.author-card {
+  background: hsl(0, 0%, 100%);
+  border: 1px solid hsl(145, 21%, 89%);  /* rgb(220, 232, 225) */
+  border-radius: 1.125em;                /* 18px */
+  padding: 1.25em;                       /* 20px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;                           /* 12px */
+}
+
+.author-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;                           /* 12px */
+}
+
+.author-card__photo {
+  width: 3.25em;                         /* 52px */
+  height: 3.25em;                        /* 52px */
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;                          /* 2px */
+}
+
+.author-card__name {
+  font-weight: 700;
+  font-size: 0.9375em;                   /* 15px */
+}
+
+.author-card__role {
+  font-size: 0.8125em;                   /* 13px */
+  color: hsl(150, 10%, 39%);             /* rgb(90, 110, 100) */
+}
+
+.author-card__text {
+  margin: 0;
+  font-size: 0.875em;                    /* 14px */
+  line-height: 1.6;
+  color: hsl(153, 18%, 24%);             /* rgb(51, 73, 63) */
+}
+
+.author-card__link {
+  font-weight: 600;
+  font-size: 0.875em;                    /* 14px */
+  text-decoration: none;
+}

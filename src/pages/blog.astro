@@ -1,0 +1,137 @@
+---
+	import '../css/styles.css';
+	import '../css/blog/blog.css';
+	import '../css/blog/blog-header.css';
+	import '../css/blog/blog-sidebar.css';
+	import '../css/blog/blog-article-list.css';
+	import '../css/blog/post-card.css'; 
+	import Header from '../components/Header.astro'
+	import Footer from '../components/Footer.astro'
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+		<title>Олександр Гонтарєв - блог</title>
+	</head>
+	<body>
+		<Header/>
+		<main>
+			<header class="blog-header">
+			  <span class="blog-header__label">Блог</span>
+			  <h1 class="blog-header__title">Нотатки про веброзробку</h1>
+			  <p class="blog-header__text">Пишу про те, що вивчаю і застосовую на практиці: верстку на HTML, стилі на CSS і роботу з Git.</p>
+			</header>
+			<div class="blog-content-wrapper">
+				<aside class="blog-sidebar">
+				  <nav class="categories" aria-label="Категорії">
+				    <h2 class="categories__title">Категорії</h2>
+
+				    <a href="#" class="category category--active cat-all" aria-current="page">
+				      <span class="category__icon">Усі</span>
+				      <span class="category__name">Усі статті</span>
+				      <span class="category__count">6</span>
+				    </a>
+
+				    <a href="#" class="category cat-html">
+				      <span class="category__icon">HTML</span>
+				      <span class="category__name">HTML</span>
+				      <span class="category__count">2</span>
+				    </a>
+
+				    <a href="#" class="category cat-css">
+				      <span class="category__icon">CSS</span>
+				      <span class="category__name">CSS</span>
+				      <span class="category__count">2</span>
+				    </a>
+
+				    <a href="#" class="category cat-git">
+				      <span class="category__icon">Git</span>
+				      <span class="category__name">Git</span>
+				      <span class="category__count">2</span>
+				    </a>
+				  </nav>
+
+				  <div class="author-card">
+				    <div class="author-card__head">
+				      <img class="author-card__photo" src="/img/me.jpg" alt="Фото Олександра Гонтарєва">
+				      <div class="author-card__info">
+				        <span class="author-card__name">Олександр Гонтарєв</span>
+				        <span class="author-card__role">Веб-розробник</span>
+				      </div>
+				    </div>
+				    <p class="author-card__text">Ділюся досвідом і корисними прийомами, які допомагають мені у щоденній роботі.</p>
+				    <a class="author-card__link" href="/">Більше про мене →</a>
+				  </div>
+				</aside>
+				<div class="blog-article-list">
+				  <div class="blog-article-list__head">
+				    <h2 class="blog-article-list__title">Усі статті</h2>
+				    <span class="blog-article-list__count">6 статей</span>
+				  </div>
+
+				  <div class="blog-article-list__grid">
+
+						<article class="post-card cat-html">
+						  <div class="post-card__cover">
+						    <span class="post-card__symbol">&lt;/&gt;</span>
+						  </div>
+						  <div class="post-card__body">
+						    <div class="post-card__meta">
+						      <span class="post-card__tag">HTML</span>
+						      <span>01.12.2026</span>
+						    </div>
+						    <h3 class="post-card__title">Семантичні теги HTML5: навіщо вони потрібні</h3>
+						    <p class="post-card__excerpt">header, main, article, footer — як правильна розмітка допомагає SEO і доступності.</p>
+						    <a class="post-card__link" href="#">Читати статтю
+						      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+						    </a>
+						  </div>
+						</article>
+
+						<article class="post-card cat-css">
+						  <div class="post-card__cover">
+						    <span class="post-card__symbol">{"{ }"}</span>
+						  </div>
+						  <div class="post-card__body">
+						    <div class="post-card__meta">
+						      <span class="post-card__tag">CSS</span>
+						      <span>01.12.2026</span>
+						    </div>
+						    <h3 class="post-card__title">Flexbox чи Grid: що обрати для макета</h3>
+						    <p class="post-card__excerpt">Порівнюю два способи розкладки і показую, коли який зручніший.</p>
+						    <a class="post-card__link" href="#">Читати статтю
+						      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+						    </a>
+						  </div>
+						</article>
+
+						<article class="post-card cat-git">
+						  <div class="post-card__cover">
+						    <span class="post-card__symbol">git</span>
+						  </div>
+						  <div class="post-card__body">
+						    <div class="post-card__meta">
+						      <span class="post-card__tag">Git</span>
+						      <span>01.12.2026</span>
+						    </div>
+						    <h3 class="post-card__title">Перші кроки з Git: init, add, commit</h3>
+						    <p class="post-card__excerpt">Базові команди, з яких починається робота з будь-яким репозиторієм.</p>
+						    <a class="post-card__link" href="#">Читати статтю
+						      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+						    </a>
+						  </div>
+						</article>
+				  </div>
+				</div>
+			</div>
+		</main>
+		<Footer/>
+	</body>
+</html>

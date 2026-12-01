@@ -549,6 +549,7 @@ main {
 
 .contacts-container {
   flex: 1 1 18.75rem;
+  min-width: 0;
 }
 
 .contacts .title {
@@ -572,6 +573,14 @@ main {
 
 .contact-icon {
   stroke: var(--color-icon);
+  flex-shrink: 0;
+}
+
+.contact-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================
