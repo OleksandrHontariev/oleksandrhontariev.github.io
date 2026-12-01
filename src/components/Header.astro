@@ -19,7 +19,10 @@ const links = [
 		</a>
 		<nav class="site-nav" aria-label="Головне меню">
 			{links.map((link) => {
-				const isActive = link.href === currentPath;
+				// Головна активна тільки на "/", а інші пункти — і на вкладених сторінках (/blog/2)
+				const isActive = link.href === '/'
+					? currentPath === '/'
+					: currentPath === link.href || currentPath.startsWith(link.href + '/');
 				return (
 					<a
 						href={link.href}

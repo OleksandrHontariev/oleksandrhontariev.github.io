@@ -300,3 +300,65 @@ main {
   font-size: 0.9375em;                   /* 15px */
   font-weight: 600;
 }
+
+/* ==========================================================
+   7. Пагінація
+   ========================================================== */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;                            /* 8px */
+  margin-top: 0.5em;                     /* 8px */
+}
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;                            /* 8px */
+  list-style: none;
+}
+
+/* Кнопка сторінки (шрифт 15px) */
+.pagination__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;                            /* 6px */
+  min-width: 2.9333em;                   /* 44px */
+  height: 2.9333em;                      /* 44px */
+  padding: 0 0.8em;                      /* 0 12px */
+  border: 1px solid var(--color-border);
+  border-radius: 0.8em;                  /* 12px */
+  font-size: 0.9375em;                   /* 15px */
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-white);
+}
+
+/* Кнопки "Назад" / "Далі" трохи ширші */
+.pagination__link--arrow {
+  padding: 0 1.0667em;                   /* 0 16px */
+}
+
+/* Поточна сторінка */
+.pagination__link--active {
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+/* "Назад" на першій сторінці і "Далі" на останній */
+.pagination__link--disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ==========================================================
+   8. Ховери (наведення мишкою)
+   ========================================================== */
+a.pagination__link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
