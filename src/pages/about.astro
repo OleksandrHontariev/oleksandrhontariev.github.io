@@ -1,0 +1,201 @@
+---
+	import '../css/common.css';
+	import '../css/about.css';
+	import Header from '../components/Header.astro'
+	import Footer from '../components/Footer.astro'
+---
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+		<title>Олександр Гонтарєв - про мене</title>
+	</head>
+	<body>
+		<Header/>
+		<main>
+
+			<!-- Привітання -->
+			<section class="about-hero">
+				<img class="about-hero__photo" src="/img/me.jpg" alt="Фото Олександра Гонтарєва">
+				<div class="about-hero__content">
+					<span class="about-label">Про мене</span>
+					<h1 class="about-hero__title">Добрий день! Мене звати Олександр</h1>
+					<p class="about-hero__text">
+						Я веброзробник, який створює зручні й зрозумілі сайти.
+						Тут я розповім трохи про себе і про те, як прийшов у програмування.
+					</p>
+					<dl class="about-facts">
+						<div class="about-facts__item">
+							<dt>Вік</dt>
+							<dd>38 років</dd>
+						</div>
+						<div class="about-facts__item">
+							<dt>Місто</dt>
+							<dd>Київ</dd>
+						</div>
+						<div class="about-facts__item">
+							<dt>Формат роботи</dt>
+							<dd>Фриланс</dd>
+						</div>
+					</dl>
+				</div>
+			</section>
+
+			<!-- Захоплення -->
+			<section class="about-section">
+				<header class="about-section__header">
+					<span class="about-label">Захоплення</span>
+					<h2>Що я люблю</h2>
+				</header>
+				<ul class="interests">
+					<li class="interest">
+						<span class="interest__icon">&lt;/&gt;</span>
+						<span class="interest__name">Програмування</span>
+					</li>
+					<li class="interest">
+						<span class="interest__icon">Aa</span>
+						<span class="interest__name">Дизайн</span>
+					</li>
+					<li class="interest">
+						<span class="interest__icon">📖</span>
+						<span class="interest__name">Книги</span>
+					</li>
+					<li class="interest">
+						<span class="interest__icon">♪</span>
+						<span class="interest__name">Гра на піаніно</span>
+					</li>
+				</ul>
+			</section>
+
+			<!-- Історія -->
+			<section class="about-section">
+				<header class="about-section__header">
+					<span class="about-label">Історія</span>
+					<h2>Мій шлях у програмування</h2>
+					<p class="about-section__intro">
+						Насправді я програміст-самоучка. Я закінчив Національний транспортний університет,
+						але за спеціальністю не працював — мене захопила зовсім інша справа.
+					</p>
+				</header>
+
+				<ol class="timeline">
+					<li class="timeline__item">
+						<span class="timeline__badge">2012</span>
+						<h3 class="timeline__title">Випадкова клавіша F12</h3>
+						<p class="timeline__text">
+							Я досі пам'ятаю, як випадково натиснув F12 на якомусь сайті й побачив внутрішню будову вебсторінки.
+							Мені стало дуже цікаво, як це все влаштовано, і я почав вивчати основи програмування.
+						</p>
+					</li>
+					<li class="timeline__item">
+						<span class="timeline__badge">Фронтенд</span>
+						<h3 class="timeline__title">HTML, CSS і перші відеокурси</h3>
+						<p class="timeline__text">
+							Саме тоді почали з'являтися відеокурси з програмування. Я навчався за уроками Євгена Попова,
+							який був тоді на піку популярності: опанував HTML і CSS, познайомився з JavaScript
+							і освоїв основи Photoshop, щоб працювати з дизайном сайтів.
+						</p>
+					</li>
+					<li class="timeline__item">
+						<span class="timeline__badge">Бекенд</span>
+						<h3 class="timeline__title">PHP і MySQL</h3>
+						<p class="timeline__text">
+							Далі був PHP. В інтернеті я натрапив на уроки з сайту specialist.com — курс із чотирьох частин.
+							Я пройшов його повністю і почав розбиратися з базами даних MySQL.
+						</p>
+					</li>
+					<li class="timeline__item">
+						<span class="timeline__badge">Перша робота</span>
+						<h3 class="timeline__title">Веброзробник у компанії</h3>
+						<p class="timeline__text">
+							Моя перша робота була саме веброзробником. Я вперше працював у компанії і займався версткою сайтів.
+						</p>
+					</li>
+					<li class="timeline__item">
+						<span class="timeline__badge">C# / .NET</span>
+						<h3 class="timeline__title">Нова мова за порадою родича</h3>
+						<p class="timeline__text">
+							Згодом я дізнався про C#. Цю мову мені порадив мій родич — дуже класний програміст, який сам на ній пише.
+							Він казав, що C# — сучасна, потужна і універсальна мова: на ній створюють вебсервіси,
+							десктопні програми і навіть ігри, а розробників на C# добре цінують на ринку праці.
+							Я почав її вивчати і не пошкодував.
+						</p>
+					</li>
+					<li class="timeline__item timeline__item--now">
+						<span class="timeline__badge">Сьогодні</span>
+						<h3 class="timeline__title">Фриланс</h3>
+						<p class="timeline__text">
+							Зараз я працюю на фрилансі, тому що цей формат мені підходить і він для мене цікавий:
+							різні проєкти, різні задачі, постійний розвиток. А в такий важкий час, коли в нашій країні
+							війна, працювати вдома — саме те.
+						</p>
+					</li>
+				</ol>
+			</section>
+
+			<!-- Музика -->
+			<section class="about-section">
+				<div class="music-card">
+					<div class="music-card__content">
+						<span class="about-label about-label--light">Музика</span>
+						<h2 class="music-card__title">Піаніно і власні композиції</h2>
+						<p class="music-card__text">
+							Окрім коду, в моєму житті є музика. Я граю на піаніно, пишу власні композиції
+							і сам їх виконую. Записи я викладаю на свій YouTube-канал — заходьте послухати,
+							буду радий кожному слухачеві.
+						</p>
+					</div>
+					<a class="music-card__link" href="https://www.youtube.com/@oleksandr.hontariev" target="_blank" rel="noopener noreferrer">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+						Слухати на YouTube
+					</a>
+				</div>
+			</section>
+
+			<!-- Кінцівка -->
+			<section class="about-section about-outro">
+				<h2 class="about-outro__title">Що далі</h2>
+				<p class="about-outro__text">
+					Я продовжую вчитися щодня: від верстки і WordPress до C# / .NET та Astro.
+					Мені подобається створювати сайти, які зручні для людей і приємні на вигляд, —
+					і тут мені стає в пригоді любов до дизайну. Кожен новий проєкт для мене — це
+					нова задача, яку хочеться розв'язати якнайкраще.
+				</p>
+				<p class="about-outro__text">
+					Якщо вам потрібен сайт або допомога з вебпроєктом — буду радий співпрацювати з вами!
+				</p>
+			</section>
+
+			<!-- Контакти (стилі в common.css) -->
+			<section class="contacts" id="contacts">
+			  <div class="contacts-wrapper">
+			    <header class="contacts-header">
+			      <h2 class="title">Маєте проєкт? Давайте поговоримо</h2>
+			      <p class="description">Напишіть або зателефонуйте — відповім якнайшвидше.</p>
+			    </header>
+			    <div class="contacts-container">
+			      <a class="contact-link" href="mailto:oleksandr.hontariev@gmail.com">
+			        <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+			        <span class="contact-text">oleksandr.hontariev@gmail.com</span>
+			      </a>
+			      <a class="contact-link" href="tel:+380508645487">
+			        <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+			        <span class="contact-text">(050) 86 454 87</span>
+			      </a>
+			      <a class="contact-link" href="https://t.me/oleksandr_hontariev" target="_blank" rel="noopener noreferrer">
+			        <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7 8-17z"></path><path d="M10 14 21 4"></path></svg>
+			        <span class="contact-text">@oleksandr_hontariev</span>
+			      </a>
+			    </div>
+			  </div>
+			</section>
+		</main>
+		<Footer/>
+	</body>
+</html>

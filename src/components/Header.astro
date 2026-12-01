@@ -1,3 +1,14 @@
+---
+// Поточна адреса сторінки без "/" в кінці (щоб "/blog/" і "/blog" були однакові)
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+	{ href: '/', label: 'Головна' },
+	{ href: '/blog', label: 'Блог' },
+	{ href: '/about', label: 'Про мене' },
+	{ href: '/#contacts', label: 'Контакти' },
+];
+---
 <header class="page-header">
 	<div class="header">
 		<a href="/" class="logo">
@@ -7,9 +18,18 @@
 			<span class="logo_text">Олександр Гонтарєв</span>
 		</a>
 		<nav class="site-nav" aria-label="Головне меню">
-			<a href="/" class="active">Головна</a>
-			<a href="/blog">Блог</a>
-			<a href="#contacts">Контакти</a>
+			{links.map((link) => {
+				const isActive = link.href === currentPath;
+				return (
+					<a
+						href={link.href}
+						class={isActive ? 'active' : undefined}
+						aria-current={isActive ? 'page' : undefined}
+					>
+						{link.label}
+					</a>
+				);
+			})}
 		</nav>
 	</div>
 </header>

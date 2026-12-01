@@ -1,4 +1,4 @@
-/* Спільні стилі для всіх сторінок: змінні, скидання, шапка, футер */
+/* Спільні стилі для всіх сторінок: змінні, скидання, шапка, футер, контакти */
 
 /* ==========================================================
    1. Змінні (усі кольори сайту в одному місці)
@@ -194,9 +194,76 @@ main {
 }
 
 /* ==========================================================
-   5. Ховери (наведення мишкою)
+   5. Контакти (блок «Давайте поговоримо» — на головній і на сторінці «Про мене»)
+   ========================================================== */
+.contacts {
+  padding: 2.5em 0 5em;
+}
+
+.contacts-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+  padding: 3em;
+  border-radius: 24px;
+  color: var(--color-white);
+  background: var(--color-text-dark);
+}
+
+.contacts-header,
+.contacts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.contacts-header {
+  flex: 1 1 21.25rem;
+}
+
+.contacts-container {
+  flex: 1 1 18.75rem;
+  min-width: 0;
+}
+
+.contacts .title {
+  font-size: 2.125rem;
+}
+
+.contacts .description {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.875em;
+  padding: 1em 1.125em;
+  border-radius: 14px;
+  background: var(--color-link-bg);
+}
+
+.contact-icon {
+  stroke: var(--color-icon);
+  flex-shrink: 0;
+}
+
+.contact-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================
+   6. Ховери (наведення мишкою)
    ========================================================== */
 .site-nav a:not(.active):hover,
+.contact-link:hover,
 .footer-link:hover {
   color: var(--color-accent);
 }
