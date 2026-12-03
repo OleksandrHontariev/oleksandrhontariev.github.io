@@ -355,10 +355,30 @@ main {
   cursor: default;
 }
 
+/* Повідомлення, якщо в категорії ще немає статей */
+.blog-article-list__empty {
+  padding: 2em 1.5em;                    /* 32px 24px */
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 1.125em;                /* 18px */
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
 /* ==========================================================
    8. Ховери (наведення мишкою)
    ========================================================== */
 a.pagination__link:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+/* Категорія в сайдбарі (крім активної) */
+.category:not(.category--active):hover {
+  border-color: var(--color-border);
+  background: var(--color-page-bg);
+}
+
+/* Тег категорії над заголовком статті (він там є посиланням) */
+a.post-card__tag:hover {
+  opacity: 0.8;
 }

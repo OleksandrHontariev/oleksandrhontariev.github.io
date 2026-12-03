@@ -1,0 +1,101 @@
+---
+import '../../css/common.css';
+import '../../css/blog.css';
+import '../../css/article.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { posts, categories, formatDate } from '../../data/posts.js';
+
+// Створюємо окрему сторінку для кожної статті: /blog/semantic-tags, /blog/flexbox-vs-grid ...
+export async function getStaticPaths() {
+	return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const index = posts.findIndex((p) => p.slug === slug);
+const post = posts[index];
+
+// Сусідні статті в тому ж порядку, що й у списку блогу
+const prevPost = posts[index - 1];
+const nextPost = posts[index + 1];
+
+const { Content } = post;
+
+// Категорія статті — щоб тег над заголовком вів на сторінку категорії
+const category = categories.find((cat) => cat.id === post.category);
+---
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={post.excerpt} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+		<title>{post.title} - Олександр Гонтарєв</title>
+	</head>
+	<body>
+		<Header/>
+		<main>
+			<!-- Повернутися до списку -->
+			<a class="article-back" href="/blog">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+				Усі статті
+			</a>
+
+			<div class="blog-content-wrapper article-page">
+				<article class={`article cat-${post.category}`}>
+					<div class="article__cover">
+						<span class="article__symbol">{post.symbol}</span>
+					</div>
+
+					<div class="article__inner">
+						<header class="article__header">
+							<div class="post-card__meta">
+								<a class="post-card__tag" href={category.url}>{post.tag}</a>
+								<time datetime={post.date}>{formatDate(post.date)}</time>
+								<span>· {post.readingTime} хв читання</span>
+							</div>
+							<h1 class="article__title">{post.title}</h1>
+							<p class="article__lead">{post.excerpt}</p>
+						</header>
+
+						<!-- Текст статті з .md файлу -->
+						<div class="article-content">
+							<Content />
+						</div>
+					</div>
+
+					<!-- Попередня / наступна стаття -->
+					<nav class="article-nav" aria-label="Інші статті">
+						{prevPost ? (
+							<a class="article-nav__link" href={`/blog/${prevPost.slug}`}>
+								<span class="article-nav__label">← Попередня стаття</span>
+								<span class="article-nav__title">{prevPost.title}</span>
+							</a>
+						) : <span></span>}
+
+						{nextPost ? (
+							<a class="article-nav__link article-nav__link--next" href={`/blog/${nextPost.slug}`}>
+								<span class="article-nav__label">Читати далі →</span>
+								<span class="article-nav__title">{nextPost.title}</span>
+							</a>
+						) : (
+							<a class="article-nav__link article-nav__link--next" href="/blog">
+								<span class="article-nav__label">Це остання стаття</span>
+								<span class="article-nav__title">Повернутися до блогу</span>
+							</a>
+						)}
+					</nav>
+				</article>
+
+				<Sidebar active={post.category} isListingPage={false} />
+			</div>
+		</main>
+		<Footer/>
+	</body>
+</html>

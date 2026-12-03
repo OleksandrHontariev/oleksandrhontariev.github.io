@@ -1,0 +1,41 @@
+---
+// Бокова колонка блогу: категорії і картка автора.
+//   active        — яку категорію підсвітити ('all', 'html', 'css', 'git')
+//   isListingPage — true на сторінці списку статей (блог або категорія),
+//                   false на сторінці статті (там категорія підсвічена, але це не "поточна сторінка")
+import { categories } from '../data/posts.js';
+
+const { active = 'all', isListingPage = true } = Astro.props;
+---
+<aside class="blog-sidebar">
+	<nav class="categories" aria-label="Категорії">
+		<h2 class="categories__title">Категорії</h2>
+
+		{categories.map((cat) => {
+			const isActive = cat.id === active;
+			return (
+				<a
+					href={cat.url}
+					class={`category cat-${cat.id} ${isActive ? 'category--active' : ''}`}
+					aria-current={isActive && isListingPage ? 'page' : undefined}
+				>
+					<span class="category__icon">{cat.icon}</span>
+					<span class="category__name">{cat.name}</span>
+					<span class="category__count">{cat.count}</span>
+				</a>
+			);
+		})}
+	</nav>
+
+	<div class="author-card">
+		<div class="author-card__head">
+			<img class="author-card__photo" src="/img/me.jpg" alt="Фото Олександра Гонтарєва">
+			<div class="author-card__info">
+				<span class="author-card__name">Олександр Гонтарєв</span>
+				<span class="author-card__role">Веб-розробник</span>
+			</div>
+		</div>
+		<p class="author-card__text">Ділюся досвідом і корисними прийомами, які допомагають мені у щоденній роботі.</p>
+		<a class="author-card__link" href="/about">Більше про мене →</a>
+	</div>
+</aside>

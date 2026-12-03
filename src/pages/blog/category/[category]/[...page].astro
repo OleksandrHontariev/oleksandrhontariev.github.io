@@ -1,0 +1,62 @@
+---
+import '../../../../css/common.css';
+import '../../../../css/blog.css';
+import Header from '../../../../components/Header.astro';
+import Footer from '../../../../components/Footer.astro';
+import Sidebar from '../../../../components/Sidebar.astro';
+import PostList from '../../../../components/PostList.astro';
+import { posts, categories, PAGE_SIZE } from '../../../../data/posts.js';
+
+// Для кожної категорії створюємо сторінки з пагінацією:
+// /blog/category/html, /blog/category/html/2, /blog/category/css ...
+export async function getStaticPaths({ paginate }) {
+	return categories
+		.filter((cat) => cat.id !== 'all')   // "Усі статті" — це звичайна сторінка /blog
+		.flatMap((cat) => {
+			const categoryPosts = posts.filter((post) => post.category === cat.id);
+
+			return paginate(categoryPosts, {
+				pageSize: PAGE_SIZE,
+				params: { category: cat.id },
+				props: { cat },
+			});
+		});
+}
+
+const { page, cat } = Astro.props;
+
+const pageTitle = page.currentPage === 1
+	? `${cat.name} - блог Олександра Гонтарєва`
+	: `${cat.name}, сторінка ${page.currentPage} - блог Олександра Гонтарєва`;
+---
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={cat.description} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+		<title>{pageTitle}</title>
+	</head>
+	<body>
+		<Header/>
+		<main>
+			<header class="blog-header">
+				<span class="blog-header__label">Блог · Категорія</span>
+				<h1 class="blog-header__title">Статті про {cat.name}</h1>
+				<p class="blog-header__text">{cat.description}</p>
+			</header>
+
+			<div class="blog-content-wrapper">
+				<Sidebar active={cat.id} />
+
+				<PostList title={cat.name} page={page} baseUrl={cat.url} />
+			</div>
+		</main>
+		<Footer/>
+	</body>
+</html>

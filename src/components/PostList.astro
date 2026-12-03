@@ -1,0 +1,88 @@
+---
+// Список статей з пагінацією.
+// Використовується на сторінці блогу і на сторінках категорій.
+//   title   — заголовок над списком ("Усі статті", "HTML" ...)
+//   page    — об'єкт page, який дає paginate() в Astro
+//   baseUrl — адреса першої сторінки списку ('/blog' або '/blog/category/html')
+import { formatDate, articlesWord } from '../data/posts.js';
+
+const { title, page, baseUrl } = Astro.props;
+
+// Адреса сторінки за її номером: 1 → /blog, 2 → /blog/2
+const pageUrl = (n) => (n === 1 ? baseUrl : `${baseUrl}/${n}`);
+
+// Номери всіх сторінок: [1, 2, 3, ...]
+const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+---
+<div class="blog-article-list">
+	<div class="blog-article-list__head">
+		<h2 class="blog-article-list__title">{title}</h2>
+		<span class="blog-article-list__count">{page.total} {articlesWord(page.total)}</span>
+	</div>
+
+	{page.total === 0 ? (
+		<p class="blog-article-list__empty">У цій категорії поки немає статей.</p>
+	) : (
+		<div class="blog-article-list__grid">
+			{page.data.map((post) => (
+				<article class={`post-card cat-${post.category}`}>
+					<div class="post-card__cover">
+						<span class="post-card__symbol">{post.symbol}</span>
+					</div>
+					<div class="post-card__body">
+						<div class="post-card__meta">
+							<span class="post-card__tag">{post.tag}</span>
+							<span>{formatDate(post.date)}</span>
+						</div>
+						<h3 class="post-card__title">{post.title}</h3>
+						<p class="post-card__excerpt">{post.excerpt}</p>
+						<a class="post-card__link" href={`/blog/${post.slug}`}>Читати статтю
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+						</a>
+					</div>
+				</article>
+			))}
+		</div>
+	)}
+
+	<!-- Пагінація (показується, тільки якщо сторінок більше однієї) -->
+	{page.lastPage > 1 && (
+		<nav class="pagination" aria-label="Сторінки списку статей">
+			{page.url.prev ? (
+				<a class="pagination__link pagination__link--arrow" href={pageUrl(page.currentPage - 1)}>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+					Назад
+				</a>
+			) : (
+				<span class="pagination__link pagination__link--arrow pagination__link--disabled" aria-disabled="true">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+					Назад
+				</span>
+			)}
+
+			<ul class="pagination__list">
+				{pageNumbers.map((n) => (
+					<li>
+						{n === page.currentPage ? (
+							<span class="pagination__link pagination__link--active" aria-current="page">{n}</span>
+						) : (
+							<a class="pagination__link" href={pageUrl(n)} aria-label={`Сторінка ${n}`}>{n}</a>
+						)}
+					</li>
+				))}
+			</ul>
+
+			{page.url.next ? (
+				<a class="pagination__link pagination__link--arrow" href={pageUrl(page.currentPage + 1)}>
+					Далі
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+				</a>
+			) : (
+				<span class="pagination__link pagination__link--arrow pagination__link--disabled" aria-disabled="true">
+					Далі
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+				</span>
+			)}
+		</nav>
+	)}
+</div>
