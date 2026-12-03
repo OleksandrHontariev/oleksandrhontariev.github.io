@@ -4,6 +4,7 @@ excerpt: "Порівнюю два способи розкладки і пока�
 category: "css"
 tag: "CSS"
 symbol: "{ }"
+tags: ["для-початківців", "flexbox", "grid", "верстка"]
 date: "2026-12-01"
 ---
 

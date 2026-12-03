@@ -1,0 +1,61 @@
+---
+import '../../../../css/common.css';
+import '../../../../css/blog.css';
+import Header from '../../../../components/Header.astro';
+import Footer from '../../../../components/Footer.astro';
+import Sidebar from '../../../../components/Sidebar.astro';
+import PostList from '../../../../components/PostList.astro';
+import { posts, tags, PAGE_SIZE } from '../../../../data/posts.js';
+
+// Для кожного тегу створюємо сторінки з пагінацією:
+// /blog/tag/terminal, /blog/tag/terminal/2, /blog/tag/verstka ...
+export async function getStaticPaths({ paginate }) {
+	return tags.flatMap((tag) => {
+		const tagPosts = posts.filter((post) => (post.tags ?? []).includes(tag.name));
+
+		return paginate(tagPosts, {
+			pageSize: PAGE_SIZE,
+			params: { tag: tag.slug },   // латиниця в адресі
+			props: { tag },              // сам тег (з назвою українською) — на сторінку
+		});
+	});
+}
+
+const { page, tag } = Astro.props;
+
+const pageTitle = page.currentPage === 1
+	? `#${tag.name} - блог Олександра Гонтарєва`
+	: `#${tag.name}, сторінка ${page.currentPage} - блог Олександра Гонтарєва`;
+---
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={`Статті з тегом #${tag.name}`} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+		<title>{pageTitle}</title>
+	</head>
+	<body>
+		<Header/>
+		<main>
+			<header class="blog-header">
+				<span class="blog-header__label">Блог · Тег</span>
+				<h1 class="blog-header__title">#{tag.name}</h1>
+				<p class="blog-header__text">Усі статті, позначені тегом #{tag.name}.</p>
+			</header>
+
+			<div class="blog-content-wrapper">
+				<!-- active="" — жодна категорія не підсвічена, підсвічений тег -->
+				<Sidebar active="" activeTag={tag.name} />
+
+				<PostList title={`#${tag.name}`} page={page} baseUrl={tag.url} />
+			</div>
+		</main>
+		<Footer/>
+	</body>
+</html>

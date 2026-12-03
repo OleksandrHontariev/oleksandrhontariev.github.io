@@ -4,6 +4,7 @@ excerpt: "branch, checkout, merge і що робити, коли виникає 
 category: "git"
 tag: "Git"
 symbol: "git"
+tags: ["гілки", "термінал"]
 date: "2026-12-01"
 ---
 

@@ -3,9 +3,10 @@
 //   active        — яку категорію підсвітити ('all', 'html', 'css', 'git')
 //   isListingPage — true на сторінці списку статей (блог або категорія),
 //                   false на сторінці статті (там категорія підсвічена, але це не "поточна сторінка")
-import { categories } from '../data/posts.js';
+//   activeTag     — який тег підсвітити (на сторінці тегу)
+import { categories, tags } from '../data/posts.js';
 
-const { active = 'all', isListingPage = true } = Astro.props;
+const { active = 'all', isListingPage = true, activeTag } = Astro.props;
 ---
 <aside class="blog-sidebar">
 	<nav class="categories" aria-label="Категорії">
@@ -26,6 +27,29 @@ const { active = 'all', isListingPage = true } = Astro.props;
 			);
 		})}
 	</nav>
+
+	{tags.length > 0 && (
+		<nav class="sidebar-tags" aria-label="Теги">
+			<h2 class="categories__title">Теги</h2>
+			<ul class="tag-list">
+				{tags.map((tag) => {
+					const isActive = tag.name === activeTag;
+					return (
+						<li>
+							<a
+								href={tag.url}
+								class={`tag ${isActive ? 'tag--active' : ''}`}
+								aria-current={isActive ? 'page' : undefined}
+							>
+								#{tag.name}
+								<span class="tag__count">{tag.count}</span>
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+		</nav>
+	)}
 
 	<div class="author-card">
 		<div class="author-card__head">

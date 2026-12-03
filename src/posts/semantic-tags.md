@@ -4,6 +4,9 @@ excerpt: "header, main, article, footer — як правильна розміт
 category: "html"
 tag: "HTML"
 symbol: "</>"
+image: "/img/posts/semantic-tags.webp"
+imageAlt: "Схема сторінки з тегами header, main i footer"
+tags: ["для-початківців", "семантика", "seo", "доступність"]
 date: "2026-12-01"
 ---
 

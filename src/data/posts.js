@@ -50,6 +50,43 @@ export const categories = [
 	count: cat.id === 'all' ? posts.length : posts.filter((post) => post.category === cat.id).length,
 }));
 
+// ---------- Теги ----------
+
+// Перетворює тег на латиницю для адреси сторінки:
+// "для-початківців" → "dlia-pochatkivtsiv", "термінал" → "terminal"
+const translit = {
+	а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', є: 'ie', ж: 'zh', з: 'z',
+	и: 'y', і: 'i', ї: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p',
+	р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch',
+	ь: '', ю: 'iu', я: 'ia', "'": '', '’': '',
+};
+
+export function tagSlug(tag) {
+	return tag
+		.toLowerCase()
+		.split('')
+		.map((char) => translit[char] ?? char)
+		.join('')
+		.replace(/[^a-z0-9]+/g, '-')   // усе, крім латиниці й цифр, → дефіс
+		.replace(/^-|-$/g, '');        // прибрати дефіси на початку й у кінці
+}
+
+// Адреса сторінки тегу: /blog/tag/terminal
+export function tagUrl(tag) {
+	return `/blog/tag/${tagSlug(tag)}`;
+}
+
+// Список усіх тегів з кількістю статей.
+// Спочатку найпопулярніші, при однаковій кількості — за алфавітом.
+export const tags = [...new Set(posts.flatMap((post) => post.tags ?? []))]
+	.map((name) => ({
+		name,
+		slug: tagSlug(name),
+		url: tagUrl(name),
+		count: posts.filter((post) => (post.tags ?? []).includes(name)).length,
+	}))
+	.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'uk'));
+
 // 2026-12-01 → 01.12.2026
 export function formatDate(date) {
 	return date.split('-').reverse().join('.');

@@ -26,8 +26,17 @@ const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
 		<div class="blog-article-list__grid">
 			{page.data.map((post) => (
 				<article class={`post-card cat-${post.category}`}>
-					<div class="post-card__cover">
-						<span class="post-card__symbol">{post.symbol}</span>
+					<div class={`porst-card__cover ${post.image ? 'post-card__cover--image' : ''}`}>
+						{post.image ? (
+							<img
+								class="post-card__image"
+								src={post.image}
+								alt={post.imageAlt ?? ''}
+								loading="lazy"
+							/>
+						) : (
+							<span class="post-card__symbol">{post.symbol}</span>
+						)}
 					</div>
 					<div class="post-card__body">
 						<div class="post-card__meta">

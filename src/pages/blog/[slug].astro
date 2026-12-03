@@ -5,7 +5,7 @@ import '../../css/article.css';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Sidebar from '../../components/Sidebar.astro';
-import { posts, categories, formatDate } from '../../data/posts.js';
+import { posts, categories, formatDate, tagUrl } from '../../data/posts.js';
 
 // Створюємо окрему сторінку для кожної статті: /blog/semantic-tags, /blog/flexbox-vs-grid ...
 export async function getStaticPaths() {
@@ -49,8 +49,12 @@ const category = categories.find((cat) => cat.id === post.category);
 
 			<div class="blog-content-wrapper article-page">
 				<article class={`article cat-${post.category}`}>
-					<div class="article__cover">
-						<span class="article__symbol">{post.symbol}</span>
+					<div class="{`article__cover ${post.image ? 'article__cover--image' : ''}`}">
+						{post.image ? (
+							<img class="article__image" src={post.image} alt={post.imageAlt ?? ''}
+						) : (
+							<span class="article__symbol">{post.symbol}</span>
+						)}
 					</div>
 
 					<div class="article__inner">
@@ -68,6 +72,18 @@ const category = categories.find((cat) => cat.id === post.category);
 						<div class="article-content">
 							<Content />
 						</div>
+
+						<!-- Теги статті -->
+						{post.tags?.length > 0 && (
+							<div class="article-tags">
+								<span class="article-tags__label">Теги:</span>
+								<ul class="tag-list">
+									{post.tags.map((tag) => (
+										<li><a class="tag" href={tagUrl(tag)}>#{tag}</a></li>
+									))}
+								</ul>
+							</div>
+						)}
 					</div>
 
 					<!-- Попередня / наступна стаття -->
