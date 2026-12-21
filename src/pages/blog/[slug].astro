@@ -5,7 +5,7 @@ import '../../css/article.css';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Sidebar from '../../components/Sidebar.astro';
-import { posts, categories, formatDate, tagUrl } from '../../data/posts.js';
+import { posts, categories, formatDate, tagUrl, getCategoryPosts } from '../../data/posts.js';
 
 // Створюємо окрему сторінку для кожної статті: /blog/semantic-tags, /blog/flexbox-vs-grid ...
 export async function getStaticPaths() {
@@ -13,17 +13,15 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const index = posts.findIndex((p) => p.slug === slug);
-const post = posts[index];
+const post = posts.find((p) => p.slug === slug);
+const categoryPosts = getCategoryPosts(post.category);
+const index = categoryPosts.findIndex((p) => p.slug === slug);
 
 // Сусідні статті в тому ж порядку, що й у списку блогу
-const prevPost = posts[index - 1];
-const nextPost = posts[index + 1];
+const prevPost = categoryPosts[index - 1];
+const nextPost = categoryPosts[index + 1];
 
 const { Content } = post;
-
-// Категорія статті — щоб тег над заголовком вів на сторінку категорії
-const category = categories.find((cat) => cat.id === post.category);
 ---
 <!DOCTYPE html>
 <html lang="uk">
@@ -49,9 +47,9 @@ const category = categories.find((cat) => cat.id === post.category);
 
 			<div class="blog-content-wrapper article-page">
 				<article class={`article cat-${post.category}`}>
-					<div class="{`article__cover ${post.image ? 'article__cover--image' : ''}`}">
+					<div class={`article__cover ${post.image ? 'article__cover--image' : ''}`}>
 						{post.image ? (
-							<img class="article__image" src={post.image} alt={post.imageAlt ?? ''}
+							<img class="article__image" src={post.image} alt={post.imageAlt ?? ''}>
 						) : (
 							<span class="article__symbol">{post.symbol}</span>
 						)}
@@ -60,7 +58,6 @@ const category = categories.find((cat) => cat.id === post.category);
 					<div class="article__inner">
 						<header class="article__header">
 							<div class="post-card__meta">
-								<a class="post-card__tag" href={category.url}>{post.tag}</a>
 								<time datetime={post.date}>{formatDate(post.date)}</time>
 								<span>· {post.readingTime} хв читання</span>
 							</div>

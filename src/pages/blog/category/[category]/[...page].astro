@@ -5,7 +5,7 @@ import Header from '../../../../components/Header.astro';
 import Footer from '../../../../components/Footer.astro';
 import Sidebar from '../../../../components/Sidebar.astro';
 import PostList from '../../../../components/PostList.astro';
-import { posts, categories, PAGE_SIZE } from '../../../../data/posts.js';
+import { posts, categories, PAGE_SIZE, getCategoryPosts } from '../../../../data/posts.js';
 
 // Для кожної категорії створюємо сторінки з пагінацією:
 // /blog/category/html, /blog/category/html/2, /blog/category/css ...
@@ -13,7 +13,7 @@ export async function getStaticPaths({ paginate }) {
 	return categories
 		.filter((cat) => cat.id !== 'all')   // "Усі статті" — це звичайна сторінка /blog
 		.flatMap((cat) => {
-			const categoryPosts = posts.filter((post) => post.category === cat.id);
+			const categoryPosts = getCategoryPosts(cat.id);
 
 			return paginate(categoryPosts, {
 				pageSize: PAGE_SIZE,
@@ -36,7 +36,7 @@ const pageTitle = page.currentPage === 1
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
-		<meta name="description" content={cat.description} />
+		<meta name="description" content={cat.description.replace(/<[^>]*>/g, ' ')} />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -47,8 +47,8 @@ const pageTitle = page.currentPage === 1
 		<main>
 			<header class="blog-header">
 				<span class="blog-header__label">Блог · Категорія</span>
-				<h1 class="blog-header__title">Статті про {cat.name}</h1>
-				<p class="blog-header__text">{cat.description}</p>
+				<h1 class="blog-header__title">{cat.name}</h1>
+				<p class="blog-header__text" set:html={cat.description} />
 			</header>
 
 			<div class="blog-content-wrapper">

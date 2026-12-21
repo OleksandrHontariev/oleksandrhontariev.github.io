@@ -21,7 +21,7 @@ const { active = 'all', isListingPage = true, activeTag } = Astro.props;
 					aria-current={isActive && isListingPage ? 'page' : undefined}
 				>
 					<span class="category__icon">{cat.icon}</span>
-					<span class="category__name">{cat.name}</span>
+					<span class="category__name">{cat.shortName ?? cat.name}</span>
 					<span class="category__count">{cat.count}</span>
 				</a>
 			);

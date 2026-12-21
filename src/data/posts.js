@@ -28,20 +28,10 @@ export const categories = [
 	{
 		id: 'html',
 		icon: 'HTML',
-		name: 'HTML',
-		description: 'Розмітка сторінок: семантичні теги, форми і все, з чого починається будь-який сайт.',
-	},
-	{
-		id: 'css',
-		icon: 'CSS',
-		name: 'CSS',
-		description: 'Стилі й розкладка: Flexbox, Grid, адаптивна верстка і корисні прийоми.',
-	},
-	{
-		id: 'git',
-		icon: 'Git',
-		name: 'Git',
-		description: 'Робота з репозиторіями: перші команди, гілки і вирішення конфліктів.',
+		name: 'Міні курс по HTML5',
+		shortName: 'HTML5',
+		order: 'asc',
+		description: 'Цей курс призначений для тих, хто вже знайомий з HTML5, але хоче краще зрозуміти принципи семантичної розмітки та навчитися правильно використовувати семантичні теги для покращення SEO, доступності та взаємодії вебсторінок з пошуковими системами й іншими програмними засобами. <br> Усі виконані практичні завдання доступні в <a href="https://github.com/OleksandrHontariev/html-css-course-exercises">репозиторії GitHub</a>.',
 	},
 ].map((cat) => ({
 	...cat,
@@ -49,6 +39,13 @@ export const categories = [
 	url: cat.id === 'all' ? '/blog' : `/blog/category/${cat.id}`,
 	count: cat.id === 'all' ? posts.length : posts.filter((post) => post.category === cat.id).length,
 }));
+
+export function getCategoryPosts (categoryId) {
+	const category = categories.find((cat) => cat.id === categoryId);
+	const categoryPosts = posts.filter((post) => post.category == categoryId);
+
+	return category?.order === 'asc' ? categoryPosts.reverse() : categoryPosts;
+}
 
 // ---------- Теги ----------
 

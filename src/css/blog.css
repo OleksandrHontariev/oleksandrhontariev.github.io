@@ -51,10 +51,21 @@ main {
 }
 
 .blog-header__text {
-  max-width: 35.56em;                    /* 640px при шрифті 18px */
+  /* max-width: 35.56em; */              /* 640px при шрифті 18px */
   font-size: 1.125em;                    /* 18px */
   line-height: 1.65;
   color: var(--color-text);
+}
+
+.blog-header__text a {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.blog-header__text a:hover {
+  color: var(--color-accent);
 }
 
 /* ==========================================================
@@ -237,6 +248,10 @@ main {
   font-weight: 600;
 }
 
+.author-card__link:hover {
+  color: var(--color-accent);
+}
+
 /* ==========================================================
    5. Список статей
    ========================================================== */
@@ -344,6 +359,10 @@ main {
   padding-top: 0.4em;                    /* 6px */
   font-size: 0.9375em;                   /* 15px */
   font-weight: 600;
+}
+
+.post-card__link:hover {
+  color: var(--color-accent);
 }
 
 .post-card__cover--image {
